@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Rock-Paper-Scissors against the computer with fun animations">
+    <title>Rock-Paper-Scissors Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <h1>Rock · Paper · Scissors</h1>
+        <div class="instructions">
+            <p>Choose Rock, Paper, or Scissors. The computer chooses too. Rock beats Scissors, Paper beats Rock, Scissors beats Paper. First to 5 wins!</p>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="game-area" aria-label="Game area">
+            
+            <div class="choices">
+                <button class="choice-btn" data-choice="rock" aria-label="Choose Rock">
+                    <span class="icon">✊</span>
+                    <span class="label">Rock</span>
+                </button>
+                <button class="choice-btn" data-choice="paper" aria-label="Choose Paper">
+                    <span class="icon">✋</span>
+                    <span class="label">Paper</span>
+                </button>
+                <button class="choice-btn" data-choice="scissors" aria-label="Choose Scissors">
+                    <span class="icon">✌️</span>
+                    <span class="label">Scissors</span>
+                </button>
+            </div>
+
+            <div class="battle-area" aria-hidden="true">
+                <div class="fist-container">
+                    <div class="player-fist">
+                        <div class="fist-visual">
+                            <span class="fist-emoji">✊</span>
+                        </div>
+                        <p>You</p>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="computer-fist">
+                        <div class="fist-visual">
+                            <span class="fist-emoji">✊</span>
+                        </div>
+                        <p>Computer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-display" role="status" aria-live="polite" aria-atomic="true">
+                <p class="result-message"></p>
+                <p class="play-again-prompt">Choose again to continue playing!</p>
+            </div>
+
+            <div class="scoreboard" role="region" aria-label="Scoreboard">
+                <div class="score-item player-score">
+                    <h2>Player</h2>
+                    <p class="score" id="player-score">0</p>
+                </div>
+                <div class="score-divider">:</div>
+                <div class="score-item computer-score">
+                    <h2>Computer</h2>
+                    <p class="score" id="computer-score">0</p>
+                </div>
+            </div>
+
+            <button class="reset-btn" aria-label="Reset game">Reset Game</button>
+        </section>
+
+        <div class="game-over-modal" role="dialog" aria-labelledby="game-over-title" aria-modal="true" hidden>
+            <div class="modal-content">
+                <h2 id="game-over-title">Game Over!</h2>
+                <p class="winner-message"></p>
+                <button class="play-again-btn">Play Again</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Pranav Rupani</p>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
